@@ -7,12 +7,12 @@
 
 *本地优先 · 组播转 HTTP 单播 · 频道直播 · 按设备监控*
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=rtp2httpd&category=integration)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-41BDF5.svg)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/github/v/release/MarcPolaris/rtp2httpd)](https://github.com/MarcPolaris/rtp2httpd/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MarcPolaris&repository=rtp2httpd&category=integration)
+[![Open in Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=rtp2httpd&category=integration)
 
 
 **简体中文** | [English](README.en.md)
@@ -32,7 +32,7 @@
 | <div align="center">章节</div> | <div align="center">内容</div> |
 | :-- | :-- |
 | [功能一览](#功能一览) | 传感器、按钮、下拉、可选媒体播放器与摄像头 |
-| [安装](#安装) | HACS 一键安装或手动安装 |
+| [安装](#安装) | Marketplace 一键安装或手动安装 |
 | [配置](#配置) | 连接参数与全部选项 |
 | [使用示例](#使用示例) | 仪表盘卡片、自动化、语音换台 |
 | [控制接口对照](#控制接口对照) | HA 实体 ↔ rtp2httpd 原生接口 |
@@ -67,18 +67,41 @@
 
 ### 安装
 
-**方式 A：HACS（推荐）**
+**Marketplace（推荐）**
 
-1. HACS → 右上角 ⋮ → **自定义存储库** → 添加
-   `https://github.com/MarcPolaris/rtp2httpd`，类别选 **Integration**
-2. 搜索 `rtp2httpd` 安装并重启 HA
+[![在 Marketplace 中打开](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=rtp2httpd&category=integration)
 
-**方式 B：手动**
+Home Assistant 2026.11 起，HACS 已被内置的 **Marketplace（应用市场）** 取代。本仓库不在默认目录中，需要按链接添加：
 
-把 `custom_components/rtp2httpd/` 整个目录拷贝到 HA 的
-`<config>/custom_components/rtp2httpd/`，然后重启 HA。
+1. **设置 → Marketplace → 右上角「从链接添加」**。
+2. 粘贴 `https://github.com/MarcPolaris/rtp2httpd`。内容类型会自动识别为**集成**；如果弹窗要求选择，请手动选「集成」。
+3. 打开仓库页面，点 **安装**。
+4. 若 Home Assistant 提示需要重启，从「修复」里重启，再到**设置 → 设备与服务** 添加集成。
+
+从 HACS 升级过来的用户无需任何操作——升级到 2026.11 或更新版本时，已安装内容和自定义仓库会自动迁移。
+
+<details>
+<summary>Home Assistant 2026.10 及更早（HACS）</summary>
+
+1. HACS → 右上角 ⋮ → **自定义存储库** → 添加 `https://github.com/MarcPolaris/rtp2httpd`，类别选**集成**。
+2. 搜索 **rtp2httpd** 并安装。
+3. 重启 Home Assistant。
+
+</details>
+
+**手动安装**
+
+把 `custom_components/rtp2httpd/` 整个目录拷贝到 HA 的 `<config>/custom_components/rtp2httpd/`，然后重启 HA。手动安装不会收到更新通知。
 
 > 要求：Home Assistant ≥ 2024.1；`stream` 集成由依赖自动装载，无需手动配置。
+
+#### 更新
+
+Marketplace 会为本仓库创建一个 update 实体，新版本出现在**设置 → 更新**中并附带发布说明；更新集成后需重启 Home Assistant 生效。
+
+#### 卸载
+
+在 Marketplace 打开本仓库页面，右上角三点菜单 → **卸载**。若集成仍在配置中，先在 **设置 → 设备与服务**中删除该条目，或直接选「删除并卸载」。
 
 ### 配置
 
