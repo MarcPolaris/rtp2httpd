@@ -1,6 +1,9 @@
 {
   "domain": "rtp2httpd",
   "name": "rtp2httpd",
+  "categories": [
+    "media_entertainment.tv_streaming"
+  ],
   "codeowners": [
     "@marcpolaris"
   ],
