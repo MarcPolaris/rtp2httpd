@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import logging
 
-from homeassistant.components.camera import Camera
+from homeassistant.components.camera import Camera, CameraEntityFeature
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import aiohttp_client
@@ -92,6 +92,8 @@ class Rtp2httpdCamera(CoordinatorEntity[Rtp2httpdCoordinator], Camera):
 
     _attr_should_poll = False
     _attr_icon = "mdi:television-classic"
+    # 前端只有看到 STREAM 能力才会给出 HLS 播放器；不声明就只能看静帧
+    _attr_supported_features = CameraEntityFeature.STREAM
 
     def __init__(
         self,
@@ -100,19 +102,22 @@ class Rtp2httpdCamera(CoordinatorEntity[Rtp2httpdCoordinator], Camera):
         channel: Channel,
     ) -> None:
         super().__init__(coordinator)
+        # CoordinatorEntity.__init__ 不会继续调用 Camera.__init__，而 content_type /
+        # stream / access_tokens 等字段都在那里初始化（内核 environment_canada 也是
+        # 这样显式补一句的），漏了会在写状态时报 AttributeError。
+        Camera.__init__(self)
         self._entry = entry
         self._channel = channel
         self._attr_unique_id = _uid(entry.entry_id, channel.key)
         self._attr_name = channel.name
 
-    @property
-    def stream_source(self) -> str | None:
-        """返回 MPEG-TS over HTTP 单播地址，交给 HA stream 组件。"""
-        return self._channel.url
+    async def stream_source(self) -> str | None:
+        """返回 MPEG-TS over HTTP 单播地址，交给 HA stream 组件。
 
-    @property
-    def camera_image_type(self) -> str:
-        return "image/jpeg"
+        HA 2024.10 起这个方法改成协程，内核统一用 ``await`` 调用；写成
+        property 会被当成字符串再去调用，抛 ``'str' object is not callable``。
+        """
+        return self._channel.url
 
     async def _handle_coordinator_update(self) -> None:
         new = self.coordinator.get_channel(self._channel.key)
