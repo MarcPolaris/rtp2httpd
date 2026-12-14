@@ -97,19 +97,6 @@ def _client_uid(entry_id: str, client_key: str) -> str:
     return f"{entry_id}_cli_{digest}"
 
 
-def _fmt_uptime(uptime_ms: int | None) -> str | None:
-    if uptime_ms is None:
-        return None
-    try:
-        seconds = int(uptime_ms) // 1000
-    except (TypeError, ValueError):
-        return None
-    days, rem = divmod(seconds, 86400)
-    hours, rem = divmod(rem, 3600)
-    minutes, secs = divmod(rem, 60)
-    return f"{days}天 {hours:02d}:{minutes:02d}:{secs:02d}"
-
-
 def _fmt_uptime_short(uptime_ms: int | None) -> str | None:
     """运行时长的粗粒度格式：X天 X小时（不足 1 天只显示小时，不足 1 小时显示分钟）。
 
@@ -406,7 +393,8 @@ class Rtp2httpdUptimeSensor(_Rtp2httpdStatusEntity):
                 seconds = None
         return {
             "seconds": seconds,
-            "display": _fmt_uptime(uptime_ms),
+            # 与实体状态用同一套格式，避免仪表盘引属性时看到两套时长写法
+            "display": _fmt_uptime_short(uptime_ms),
         }
 
 
