@@ -64,14 +64,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     )
     status_interval = options.get(CONF_STATUS_INTERVAL, DEFAULT_STATUS_INTERVAL)
 
-    # 状态协调器（始终创建；首轮失败不阻塞，实体按周期自动重试）
+    # 状态协调器（始终创建）
+    # 首轮失败不再静默吞掉：协调器抛 UpdateFailed 时 async_config_entry_first_refresh
+    # 会转成 ConfigEntryNotReady，HA 退避重试并在集成页给出原因；旧的 catch Exception
+    # 写法会变成「装载成功但所有实体不可用」，地址/token 填错时看不出来。
     status_coordinator = StatusCoordinator(
         hass, host, port, status_interval, token, entry
     )
-    try:
-        await status_coordinator.async_config_entry_first_refresh()
-    except Exception as err:  # noqa: BLE001 - 首轮失败继续装载，后台自动重试
-        _LOGGER.warning("rtp2httpd 首轮状态刷新失败（后台继续重试）: %s", err)
+    await status_coordinator.async_config_entry_first_refresh()
 
     # 频道协调器（仅当启用了频道类实体才创建）
     channel_coordinator: Rtp2httpdCoordinator | None = None
