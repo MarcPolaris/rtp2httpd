@@ -86,6 +86,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             hass, playlist_url, refresh_interval, token, entry
         )
         await channel_coordinator.async_refresh()
+        if not channel_coordinator.last_update_success:
+            _LOGGER.warning(
+                "频道列表拉取失败（%s）——媒体播放器/摄像头实体不会创建；"
+                "请检查播放列表 URL 是否可访问（默认 /playlist.m3u）",
+                playlist_url,
+            )
 
     # 频道名称协调器（把播放中的 /rtp/<组播> 反查成频道名；仅配置了来源才创建）
     # 只在启动时拉取一次（映射表存内存），改完 M3U 后在选项里保存即可重建，不做后台轮询。

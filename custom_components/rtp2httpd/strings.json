@@ -51,8 +51,17 @@
           "create_media_players": "Create media player entities (one per channel)",
           "create_cameras": "Create camera entities (watch live in the dashboard)",
           "use_snapshot": "Use rtp2httpd snapshots for camera thumbnails (server-side ffmpeg required)",
-          "channel_map_url": "Channel name source (M3U with rtp:// multicast addresses; read once at startup, leave empty to show multicast addresses)",
+          "channel_map_url": "Channel name source",
           "reselect_channels": "Reselect channels"
+        },
+        "data_description": {
+          "playlist_url": "Channel list source, default /playlist.m3u (rtp2httpd converted list)",
+          "status_url": "Status polling URL, default /status/sse (only change if status-page-path differs)",
+          "channel_map_url": "An M3U still containing raw rtp:// multicast addresses; read once at startup, leave empty to show multicast addresses",
+          "create_media_players": "One media player per channel (playlist must be reachable)",
+          "create_cameras": "One camera per channel for live view (playlist must be reachable)",
+          "use_snapshot": "Thumbnails via server-side snapshots, requires ffmpeg-path on rtp2httpd",
+          "reselect_channels": "Fetch the playlist again and pick channels to import"
         }
       },
       "select_channels": {

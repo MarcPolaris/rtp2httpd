@@ -51,8 +51,17 @@
           "create_media_players": "创建媒体播放器实体（每个频道一个）",
           "create_cameras": "创建摄像头实体（面板内看直播）",
           "use_snapshot": "摄像头缩略图使用 rtp2httpd 截图（需服务端 ffmpeg）",
-          "channel_map_url": "频道名称来源（原始 M3U 地址，含 rtp:// 组播地址；只启动时读取一次，留空则显示组播地址）",
+          "channel_map_url": "频道名称来源",
           "reselect_channels": "重新选择频道"
+        },
+        "data_description": {
+          "playlist_url": "频道列表来源，默认 /playlist.m3u（rtp2httpd 转换后的列表）",
+          "status_url": "状态轮询地址，默认 /status/sse（改过 status-page-path 才需调整）",
+          "channel_map_url": "一份含原始 rtp:// 组播地址的 M3U；只启动时读取一次，留空则显示组播地址",
+          "create_media_players": "勾选后每个频道建一个媒体播放器（需播放列表可访问）",
+          "create_cameras": "勾选后每个频道建一个摄像头（面板内看直播，需播放列表可访问）",
+          "use_snapshot": "缩略图走服务端截图，需 rtp2httpd 配置 ffmpeg-path",
+          "reselect_channels": "重拉播放列表并勾选要导入的频道"
         }
       },
       "select_channels": {
