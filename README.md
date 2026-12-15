@@ -176,6 +176,60 @@ action:
       entity_id: button.rtp2httpd_reload_config
 ```
 
+**仪表盘：电视墙看直播（需先开启摄像头实体）**
+
+```yaml
+type: grid
+columns: 2
+square: false
+cards:
+  - type: picture-entity
+    entity: camera.rtp2httpd_cctv_1
+    name: CCTV-1
+    show_name: true
+    camera_view: auto   # auto 时点开直接播 HLS 流
+  - type: picture-entity
+    entity: camera.rtp2httpd_cctv_5
+    name: CCTV-5
+```
+
+`camera_view: auto` 时卡片先显示截图缩略图，点开即播放；改成 `live`
+则进面板就自动拉流（频道多时注意 CPU/带宽压力）。
+
+**自动化：推流到电视（需先开启媒体播放器实体）**
+
+media_player 是逻辑播放器，本身不开画面；它的作用是承载频道名和
+`channel_url` 属性，供自动化/语音取用。推流要交给目标电视的播放器平台
+（AndroidTV / Chromecast / DLNA / webOS / LG TV 等）：
+
+```yaml
+# 让 AndroidTV 电视播放 CCTV-1
+action:
+  - service: media_player.play_media
+    target:
+      entity_id: media_player.studio_projector   # 目标电视/投影仪实体
+    data:
+      media_content_id: "{{ state_attr('media_player.rtp2httpd_cctv_1', 'channel_url') }}"
+      media_content_type: video/mp4
+```
+
+定时换台同理，例如「晚上 8 点自动切到 CCTV-1」：
+
+```yaml
+trigger:
+  - platform: time
+    at: "20:00:00"
+action:
+  - service: media_player.play_media
+    target:
+      entity_id: media_player.studio_projector
+    data:
+      media_content_id: "{{ state_attr('media_player.rtp2httpd_cctv_1', 'channel_url') }}"
+      media_content_type: video/mp4
+```
+
+> 语音换台也可以不经 Assist 直接在自动化里触发上面的推流服务。
+
 **语音换台（需先开启媒体播放器实体）**
 
 暴露 `media_player.rtp2httpd_cctv_1` 等实体到 Assist，别名设为频道名，

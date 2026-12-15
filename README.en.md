@@ -166,6 +166,47 @@ action:
       entity_id: button.rtp2httpd_reload_config
 ```
 
+**Dashboard: live channel wall (requires camera entities)**
+
+```yaml
+type: grid
+columns: 2
+square: false
+cards:
+  - type: picture-entity
+    entity: camera.rtp2httpd_cctv_1
+    name: CCTV-1
+    camera_view: auto   # auto shows a snapshot first; tap to play the HLS stream
+  - type: picture-entity
+    entity: camera.rtp2httpd_cctv_5
+    name: CCTV-5
+```
+
+With `camera_view: auto` the card shows a snapshot first and starts playback on
+tap; set it to `live` to stream as soon as the dashboard loads (watch CPU /
+bandwidth with many channels).
+
+**Automation: cast a channel to a TV (requires media player entities)**
+
+The media_player is a logical entity that doesn't render video itself; it
+carries the channel name and a `channel_url` attribute for automations and
+voice. The actual playback happens on the target TV's player platform
+(AndroidTV / Chromecast / DLNA / webOS / etc.):
+
+```yaml
+# Play CCTV-1 on an AndroidTV
+action:
+  - service: media_player.play_media
+    target:
+      entity_id: media_player.studio_projector   # target TV / projector entity
+    data:
+      media_content_id: "{{ state_attr('media_player.rtp2httpd_cctv_1', 'channel_url') }}"
+      media_content_type: video/mp4
+```
+
+Scheduled switching works the same way — e.g. "switch to CCTV-1 at 8 pm every
+day" with a `time` trigger instead.
+
 **Voice channel switching (requires media player entities)**
 
 Expose `media_player.rtp2httpd_cctv_1` and friends to Assist, set the alias to the channel name, and say "play CCTV-1".
